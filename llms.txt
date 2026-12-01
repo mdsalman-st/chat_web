@@ -1,0 +1,29 @@
+# MAJID
+
+> MAJID is a free, AI-powered Indian board exam preparation platform and adaptive study workspace for Class 10 and Class 12 students (BSEB, CBSE, and UP Board).
+
+MAJID provides 40-mark chapter-wise mock tests, full-length 100-mark board pattern papers, AI-evaluated handwritten answer sheet checking, performance analytics, and productivity tools (notes, tasks, calendar, and study planner).
+
+## Key Features
+- **40-Mark Chapter Tests:** Board-aligned chapter practice tests (BSEB 40 MCQs / attempt 20 + Short + Long; CBSE & UP Board 20 MCQs + Short + Long) with 45-minute timers.
+- **10-Question Quick MCQ Practice:** Instant-feedback chapter MCQ practice mode.
+- **Handwritten Answer Evaluation:** Upload photos of handwritten short and long answers for AI-assisted step-by-step grading and model solutions.
+- **100% Topic-Coverage Question Bank:** Chapter questions are generated from NCERT textbooks until all syllabus topics are covered, then served via smart shuffling.
+- **Supported Boards:**
+  - **CBSE:** Class 10 & 12 core subjects + Hindi & English live.
+  - **BSEB (Bihar Board):** Class 10 & 12 core NCERT subjects live; state-specific language books coming soon.
+  - **UP Board (UPMSP):** Class 10 & 12 core NCERT subjects live; state-specific language books coming soon.
+
+## Important Pages
+- [Home](https://majidstudy.vercel.app/): Landing page, supported boards, features, and onboarding entry.
+- [Get Started / Role Selection](https://majidstudy.vercel.app/profession.html): Choose student or workspace profile to begin.
+- [Sign In / Register](https://majidstudy.vercel.app/auth.html): Account login and registration.
+- [Mock Tests & Chapters](https://majidstudy.vercel.app/test-select.html): Subject selection, chapter practice tests, and official full papers.
+- [Student Dashboard](https://majidstudy.vercel.app/student-dashboard.html): Enrolled subjects, daily study plan, recent tests, and community links.
+- [About, Privacy & Terms](https://majidstudy.vercel.app/pages.html): Platform mission, privacy policy, terms & conditions, and support.
+
+## Contact & Official Channels
+- **Website:** https://majidstudy.vercel.app
+- **Email:** majid.edtech@gmail.com
+- **YouTube:** https://youtube.com/@MAJID.EdTech
+- **Instagram:** https://instagram.com/majid.edtech
