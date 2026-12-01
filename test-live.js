@@ -361,17 +361,25 @@
         || option.text
         || option.value
         || '';
+      const isSelected = answers.get(String(question.id)) === String(key).toUpperCase();
       const button = document.createElement('button');
       button.type = 'button';
       button.className = 'option-btn w-full p-4 text-left text-sm text-slate-200 flex items-center gap-3';
-      if (answers.get(String(question.id)) === String(key).toUpperCase()) button.classList.add('answered');
+      if (isSelected) button.classList.add('answered');
 
       const badge = document.createElement('span');
       badge.className = 'opt-key shrink-0 w-8 h-8 rounded-lg border border-white/10 flex items-center justify-center font-bold';
       badge.textContent = key;
       const label = document.createElement('span');
+      label.className = 'flex-1';
       label.textContent = text;
       button.append(badge, label);
+      if (isSelected) {
+        const selectedTag = document.createElement('span');
+        selectedTag.className = 'shrink-0 text-[11px] font-bold text-cyan-300 bg-cyan-500/15 border border-cyan-400/30 px-2 py-0.5 rounded-full';
+        selectedTag.textContent = '✓ Selected';
+        button.append(selectedTag);
+      }
       button.disabled = examCompleted || savingAnswer || savingState;
       button.addEventListener('click', () => saveAnswer(question, key));
       options.append(button);
@@ -408,16 +416,20 @@
 
   async function saveAnswer(question, selectedOption) {
     if (savingAnswer || !selectedOption) return;
+    const qKey = String(question.id);
+    const previousAnswer = answers.get(qKey);
+    answers.set(qKey, String(selectedOption).toUpperCase());
     savingAnswer = true;
     renderQuestion();
 
     try {
       await API.tests.submitAnswer(attemptId, {
-        questionId: String(question.id),
+        questionId: qKey,
         selectedOption,
       });
-      answers.set(String(question.id), String(selectedOption).toUpperCase());
     } catch (error) {
+      if (previousAnswer) answers.set(qKey, previousAnswer);
+      else answers.delete(qKey);
       alert(error.message || 'Could not save your answer. Please try again.');
     } finally {
       savingAnswer = false;

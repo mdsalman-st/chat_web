@@ -98,6 +98,16 @@
       overflow: hidden;
     }
     .option-btn:hover:not(.answered) { background: var(--inner-glass-hover); border-color: rgba(255, 255, 255, 0.15); transform: translateY(-1px); }
+    .option-btn.answered {
+      border-color: #22d3ee !important;
+      background: rgba(34, 211, 238, 0.14) !important;
+      box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.35), 0 8px 20px -8px rgba(34, 211, 238, 0.35);
+    }
+    .option-btn.answered .opt-key {
+      background: #22d3ee !important;
+      color: #05070d !important;
+      border-color: #22d3ee !important;
+    }
     .option-btn.correct { border-color: #10b981 !important; background: rgba(16, 185, 129, 0.08) !important; }
     .option-btn.correct .opt-key { background: #10b981; color: #000; border-color: #10b981; }
     .option-btn.incorrect { border-color: #ef4444 !important; background: rgba(239, 68, 68, 0.08) !important; }
