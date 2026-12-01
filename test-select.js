@@ -86,10 +86,18 @@
       }
 
       if (chapters.length === 0) {
+        if (countLabel) {
+          countLabel.textContent = `Coming Soon • ${currentProfile.formattedBadge || ''}`;
+        }
         listGrid.innerHTML = `
-          <div class="p-8 text-center rounded-xl bg-white/[0.01] border border-white/5">
-            <p class="text-sm font-semibold text-slate-300 mb-1">No chapters found for this filter</p>
-            <p class="text-xs text-slate-500">Try changing the exam phase cutoff filter above.</p>
+          <div class="p-10 text-center rounded-2xl bg-white/[0.02] border border-cyan-500/20">
+            <span class="inline-block px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-amber-500/15 text-amber-300 border border-amber-500/30 mb-3">
+              Coming Soon
+            </span>
+            <h4 class="text-base font-bold text-white mb-1.5">This subject is coming soon for your board</h4>
+            <p class="text-xs text-slate-400 max-w-md mx-auto leading-relaxed">
+              We are currently adding official board-specific books and chapters for this subject. Meanwhile, you can practice all other subjects in your syllabus.
+            </p>
           </div>
         `;
         return;
