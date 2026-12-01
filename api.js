@@ -333,6 +333,12 @@
     getJobStatus(jobId) {
       return request('/api/tests/jobs/' + encodeURIComponent(jobId), { cache: 'no-store' });
     },
+    cancelJob(jobId) {
+      if (!jobId) return Promise.resolve({ success: true, cancelled: false });
+      return request('/api/tests/jobs/' + encodeURIComponent(jobId) + '/cancel', {
+        method: 'POST',
+      }).catch(() => ({ success: false }));
+    },
     getChapterQuestions(chapterNumber, queryParams = {}) {
       const params = new URLSearchParams(queryParams);
       return request('/api/tests/chapters/' + encodeURIComponent(chapterNumber) + '/questions?' + params.toString());

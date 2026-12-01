@@ -16,11 +16,17 @@
   let activeMode = 'chapter'; // 'chapter' or 'full'
   let pollingInterval = null; // Global scope for polling
   let pollingGeneration = 0;
+  let activePreparationJobId = null;
 
-  function stopQuestionPolling() {
+  function stopQuestionPolling(cancelRemote = false) {
     if (pollingInterval) clearInterval(pollingInterval);
     pollingInterval = null;
     pollingGeneration++;
+    if (cancelRemote && activePreparationJobId) {
+      const jobToCancel = activePreparationJobId;
+      activePreparationJobId = null;
+      API.tests.cancelJob(jobToCancel);
+    }
   }
 
   window.setTestMode = function (mode) {
@@ -326,7 +332,7 @@
 
   window.stopQuestionPolling = stopQuestionPolling;
   window.closeLazyModal = function () {
-    stopQuestionPolling();
+    stopQuestionPolling(true);
     $('lazySetupModal')?.classList.add('hidden');
   };
 
@@ -364,6 +370,7 @@
       if (!jobId) {
         throw new Error('Question generation started but the generated job reference was missing. Please retry.');
       }
+      activePreparationJobId = jobId;
 
       // 2. Open lazy loading setup dialog and poll background job
       if (modal) {
