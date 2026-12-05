@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <link rel="stylesheet" href="theme.css">
-  <script src="theme.js"></script>
+  <link rel="stylesheet" href="theme.css" media="print" onload="this.media='all'">
+  <script src="theme.js" defer></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
@@ -95,6 +95,7 @@
 
   <!-- Styles -->
   <link rel="stylesheet" href="landing.min.css">
+  <style>.anim{opacity:1!important;animation:none!important}</style>
 
   <!-- PWA Manifest & Icons -->
   <link rel="manifest" href="manifest.json">
@@ -177,7 +178,7 @@
     <!-- Brand Badge -->
     <div class="anim anim-badge">
       <div class="brand-badge">
-        <img src="logo.jpg" alt="MAJID" style="width: 24px; height: 24px; border-radius: 6px; object-fit: contain; background: #fff; padding: 1px;">
+        <img src="logo-sm.jpg" alt="MAJID" width="24" height="24" style="width: 24px; height: 24px; border-radius: 6px; object-fit: contain; background: #fff; padding: 1px;">
         <span class="brand-name">MAJID</span>
         <span class="brand-tag">Board Exam Prep</span>
       </div>
