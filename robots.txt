@@ -1,5 +1,7 @@
 User-agent: *
 Allow: /
+Allow: /humans.txt
+Allow: /.well-known/security.txt
 Disallow: /admin-dashboard.html
 Disallow: /subject-admin.html
 Disallow: /credentials.html

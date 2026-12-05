@@ -1,0 +1,4 @@
+Contact: mailto:majid.edtech@gmail.com
+Expires: 2027-12-05T23:59:59.000Z
+Preferred-Languages: en, hi
+Canonical: https://majidstudy.vercel.app/.well-known/security.txt

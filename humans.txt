@@ -1,0 +1,6 @@
+/* TEAM */
+Team: Md Salman Majid - Founder & Full-Stack Developer
+Location: India
+
+/* TECHNOLOGY */
+Stack: HTML5, Tailwind CSS, Vanilla JS, PWA, Node.js, MongoDB, Google Gemini AI
