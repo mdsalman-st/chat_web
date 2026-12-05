@@ -734,6 +734,37 @@
     startQuestionSync();
   }
 
+  async function waitForGenerationAndStart(jobId, startPayload, initialProgress = {}) {
+    let progress = initialProgress;
+    let completedWithoutQuestions = false;
+    while (true) {
+      const response = await API.tests.getJobStatus(jobId);
+      const job = response.job;
+      if (!job) throw new Error('Question generation status is unavailable. Please try again.');
+      if (job.status === 'failed' || job.status === 'cancelled') {
+        throw new Error(job.error || job.progressMessage || 'Question generation failed. Please retry.');
+      }
+      if (job.status !== 'completed') completedWithoutQuestions = false;
+
+      const requiredCount = Number(progress.requiredCount) || Number(job.targetCount) || 1;
+      const availableCount = Number(job.availableCount ?? job.verifiedCount) || 0;
+      if (availableCount >= requiredCount || job.status === 'completed') {
+        const startResponse = await API.tests.startTest(startPayload);
+        if (startResponse.status !== 'generating') return startResponse;
+        if (job.status === 'completed' && completedWithoutQuestions) {
+          throw new Error(startResponse.progressMessage || 'Not enough questions are ready to start this test.');
+        }
+        if (job.status === 'completed') completedWithoutQuestions = true;
+        progress = startResponse;
+      } else {
+        const loadingMessage = $('loadingState')?.querySelector('p');
+        if (loadingMessage && job.progressMessage) loadingMessage.textContent = job.progressMessage;
+      }
+
+      await new Promise((resolve) => window.setTimeout(resolve, 2000));
+    }
+  }
+
   function switchSection(section) {
     const isMcq = section === 'mcq';
     currentSection = section;
@@ -777,13 +808,17 @@
         const subjectCode = params.get('subject');
         if (!subjectCode) throw new Error('Select a subject before starting a test.');
         const chapter = params.get('chapter');
-        data = await API.tests.startTest({
+        const startPayload = {
           subjectCode,
           chapterNumber: chapter ? Number(chapter) : undefined,
           testType: params.get('testType') || 'chapter_practice',
           isHardMode: params.get('hard') === '1',
           generationJobId: params.get('jobId') || undefined,
-        });
+        };
+        data = await API.tests.startTest(startPayload);
+        if (data.status === 'generating' && data.jobId) {
+          data = await waitForGenerationAndStart(data.jobId, startPayload, data);
+        }
       }
       showExam(data);
     } catch (error) {
